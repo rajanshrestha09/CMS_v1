@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.9.1",
   "engineVersion": "e922089b7d7502aff4249d5da3420f6fa55fc6ad",
   "activeProvider": "postgresql",
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Get a free hosted Postgres database in seconds: `npx create-db`\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nenum EmployeeStatus {\n  ACTIVE\n  INACTIVE\n  ON_LEAVE\n  TERMINATED\n}\n\nenum ProjectStatus {\n  PLANNING\n  ACTIVE\n  ON_HOLD\n  COMPLETED\n  CANCELLED\n}\n\nenum UserRole {\n  SUPER_ADMIN\n  COMPANY_ADMIN\n  MANAGER\n  EMPLOYEE\n}\n\n// =====================================================\n// Audit Field Standards\n// =====================================================\n//\n// These fields are standards used by auditable entities.\n//\n// createdById:\n//   User who originally created the record.\n//\n// updatedById:\n//   User who most recently modified the record.\n//\n// deletedById:\n//   User who soft-deleted the record.\n//\n// These fields are nullable because records may be\n// created or modified by system processes, imports,\n// migrations, or integrations.\n//\n// Actual Prisma relations to User will be defined\n// when the Identity module is implemented.\n//\n// =====================================================\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},

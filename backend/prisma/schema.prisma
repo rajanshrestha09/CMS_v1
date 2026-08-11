@@ -6,3 +6,49 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum EmployeeStatus{
+    ACTIVE
+    INACTIVE
+    ON_LEAVE
+    TERMINATED
+}
+
+enum ProjectStatus{
+    PLANNING
+    ACTIVE
+    ON_HOLD
+    COMPLETED
+    CANCELLED
+}
+
+enum UserRole{
+    SUPER_ADMIN
+    COMPANY_ADMIN
+    MANAGER
+    EMPLOYEE
+}
+
+// =====================================================
+// Audit Field Standards
+// =====================================================
+//
+// These fields are standards used by auditable entities.
+//
+// createdById:
+//   User who originally created the record.
+//
+// updatedById:
+//   User who most recently modified the record.
+//
+// deletedById:
+//   User who soft-deleted the record.
+//
+// These fields are nullable because records may be
+// created or modified by system processes, imports,
+// migrations, or integrations.
+//
+// Actual Prisma relations to User will be defined
+// when the Identity module is implemented.
+//
+// =====================================================

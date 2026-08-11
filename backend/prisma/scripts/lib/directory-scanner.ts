@@ -22,13 +22,13 @@ export async function getSchemaFiles(sourceDir: string): Promise<string[]>{
     for(const entry of BUILD_ORDER){
         const entryPath = path.join(sourceDir, entry);
 
-        const stat = await fs.stat(entryPath);
+        
 
         if(!(await pathExists(entryPath))){
             console.warn(`Skipping missing module: ${entry}`);
             continue;
         }
-
+        const stat = await fs.stat(entryPath);
         if(stat.isFile()){
             files.push(entryPath)
         }else if (stat.isDirectory()){
@@ -41,5 +41,10 @@ export async function getSchemaFiles(sourceDir: string): Promise<string[]>{
             }
         }
     }
+    console.log("\nFiles included in schema build:");
+
+for (const file of files) {
+    console.log("-", path.relative(sourceDir, file));
+}
     return files
 }
