@@ -52,3 +52,169 @@ enum UserRole{
 // when the Identity module is implemented.
 //
 // =====================================================
+
+
+
+
+
+
+
+// =====================================================
+// Company
+// =====================================================
+//
+// Represents a construction company.
+//
+// A Company owns its Employees, Projects and other
+// future business domains.
+//
+// =====================================================
+
+model Company {
+  // Identity
+  id            String  @id @default(uuid())
+  name          String
+  legalName     String?
+  companyNumber String?
+
+  // Contact Information
+  email   String?
+  phone   String?
+  website String?
+
+  // Relationship
+  employees Employee[]
+  projects Project[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/*  Project
+ =====================================================
+ =====================================================
+ Represents a construction project managed by the
+
+ construction company.
+ ===================================================== */
+
+
+ model Project{
+    //Identity
+    id String @id @default(uuid())
+    projectNumber String
+    name String
+
+    // Company Ownership
+    companyId String
+    company Company @relation(fields: [companyId], references: [id])
+
+    // Employee Assignment
+    employees EmployeeProject[]
+
+    //Description
+    description String?
+
+    // LifeCycle
+    status ProjectStatus
+
+    // Location
+    address String?
+    city String?
+    province String?
+    postalCode String?
+
+    // Schedule
+    startDate DateTime
+    endDate DateTime?
+
+    // Contract
+    contractValue Decimal?
+
+    // Timestamps
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // Constraints
+    @@unique([companyId, projectNumber])
+ }
+
+// =====================================================
+// Employee Project Assignment
+// =====================================================
+//
+// Represents an employee's assignment to a project.
+//
+// An employee can work on many projects.
+// A project can have many employees.
+//
+// =====================================================
+
+model EmployeeProject{
+    id String @id @default(uuid())
+
+    // Relationship
+    employeeId String
+    projectId String
+
+    employee Employee @relation(fields: [employeeId], references: [id])
+    project Project @relation(fields: [projectId], references: [id])
+
+    // Timestamps
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // Constraints
+    @@unique([employeeId, projectId])
+
+    //Indexes
+    @@index([employeeId])
+    @@index([projectId])
+}
+
+/*
+==============================
+Employee
+=============================
+
+Represents an employee working for a construction company
+
+ */
+
+ model Employee{
+    //Identity
+    id String @id @default(uuid())
+
+    // Company Ownership
+    companyId String
+    company Company @relation(fields: [companyId], references: [id])
+
+    // Project Assignment
+    projects EmployeeProject[]
+
+    // Employment Information
+    employeeNumber String
+    status EmployeeStatus
+
+    // Personal Information
+    firstName String
+    middleName String?
+    lastName String
+
+    // Contact Information
+    email String?
+    phone String?
+
+    // Employement Date
+    hireDate DateTime
+    terminationDate DateTime?
+
+    // Timestamps
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+   // Constraints
+   @@unique([companyId, employeeNumber])
+
+ }

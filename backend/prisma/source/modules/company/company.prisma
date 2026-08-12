@@ -1,0 +1,31 @@
+// =====================================================
+// Company
+// =====================================================
+//
+// Represents a construction company.
+//
+// A Company owns its Employees, Projects and other
+// future business domains.
+//
+// =====================================================
+
+model Company {
+  // Identity
+  id            String  @id @default(uuid())
+  name          String
+  legalName     String?
+  companyNumber String?
+
+  // Contact Information
+  email   String?
+  phone   String?
+  website String?
+
+  // Relationship
+  employees Employee[]
+  projects Project[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

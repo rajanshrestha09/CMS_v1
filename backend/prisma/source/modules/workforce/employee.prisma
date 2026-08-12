@@ -1,0 +1,45 @@
+/*
+==============================
+Employee
+=============================
+
+Represents an employee working for a construction company
+
+ */
+
+ model Employee{
+    //Identity
+    id String @id @default(uuid())
+
+    // Company Ownership
+    companyId String
+    company Company @relation(fields: [companyId], references: [id])
+
+    // Project Assignment
+    projects EmployeeProject[]
+
+    // Employment Information
+    employeeNumber String
+    status EmployeeStatus
+
+    // Personal Information
+    firstName String
+    middleName String?
+    lastName String
+
+    // Contact Information
+    email String?
+    phone String?
+
+    // Employement Date
+    hireDate DateTime
+    terminationDate DateTime?
+
+    // Timestamps
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+   // Constraints
+   @@unique([companyId, employeeNumber])
+
+ }

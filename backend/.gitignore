@@ -3,3 +3,5 @@ dist/
 .env
 coverage/
 *.log
+# Generated Prisma Client
+src/generated/prisma/

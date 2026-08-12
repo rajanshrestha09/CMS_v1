@@ -7,14 +7,14 @@ const BUILD_ORDER = [
   "datasource.prisma",
   "enums",
   "foundation",
-  "identity",
-  "company",
-  "project",
-  "workforce",
-  "reporting",
-  "equipment",
-  "notification",
-  "audit",
+  "modules/identity",
+  "modules/company",
+  "modules/project",
+  "modules/workforce",
+  "modules/reporting",
+  "modules/equipment",
+  "modules/notification",
+  "modules/audit",
 ] as const;
 
 export async function getSchemaFiles(sourceDir: string): Promise<string[]>{

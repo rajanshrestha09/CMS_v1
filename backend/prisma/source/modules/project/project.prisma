@@ -1,0 +1,48 @@
+/*  Project
+ =====================================================
+ =====================================================
+ Represents a construction project managed by the
+
+ construction company.
+ ===================================================== */
+
+
+ model Project{
+    //Identity
+    id String @id @default(uuid())
+    projectNumber String
+    name String
+
+    // Company Ownership
+    companyId String
+    company Company @relation(fields: [companyId], references: [id])
+
+    // Employee Assignment
+    employees EmployeeProject[]
+
+    //Description
+    description String?
+
+    // LifeCycle
+    status ProjectStatus
+
+    // Location
+    address String?
+    city String?
+    province String?
+    postalCode String?
+
+    // Schedule
+    startDate DateTime
+    endDate DateTime?
+
+    // Contract
+    contractValue Decimal?
+
+    // Timestamps
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // Constraints
+    @@unique([companyId, projectNumber])
+ }
