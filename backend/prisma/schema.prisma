@@ -138,6 +138,7 @@ model Company {
 
     // Constraints
     @@unique([companyId, projectNumber])
+    @@unique([companyId, id])
  }
 
 // =====================================================
@@ -157,10 +158,10 @@ model EmployeeProject{
     // Relationship
     employeeId String
     projectId String
+    companyId String
 
-    employee Employee @relation(fields: [employeeId], references: [id])
-    project Project @relation(fields: [projectId], references: [id])
-
+    employee Employee @relation(fields: [companyId, employeeId], references: [companyId, id])
+    project Project @relation(fields: [companyId, projectId], references: [companyId, id])
     // Timestamps
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
@@ -171,6 +172,7 @@ model EmployeeProject{
     //Indexes
     @@index([employeeId])
     @@index([projectId])
+    @@index([companyId])
 }
 
 /*
@@ -216,5 +218,6 @@ Represents an employee working for a construction company
 
    // Constraints
    @@unique([companyId, employeeNumber])
+   @@unique([companyId, id])
 
  }

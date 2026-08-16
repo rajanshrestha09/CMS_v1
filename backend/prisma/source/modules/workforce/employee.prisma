@@ -41,5 +41,6 @@ Represents an employee working for a construction company
 
    // Constraints
    @@unique([companyId, employeeNumber])
+   @@unique([companyId, id])
 
  }

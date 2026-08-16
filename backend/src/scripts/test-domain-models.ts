@@ -60,6 +60,7 @@ async function main(){
 
     const employeeProject = await prisma.employeeProject.create({
     data: {
+        companyId: employee.companyId,
         employeeId: employee.id,
         projectId: project.id,
     },
