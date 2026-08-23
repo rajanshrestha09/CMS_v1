@@ -1,4 +1,7 @@
-import { prisma } from "../../database/prisma.js"
+import { EmployeeRepository } from "./employee.repository.js";
+import { ProjectRepository } from "../project/project.repository.js";
+import { EmployeeProjectRepository } from "./employee-project.repository.js";
+
 import { EmployeeNotFoundError } from "./employee.errors.js";
 import { ProjectNotFoundError } from "../project/project.errors.js";
 import {
@@ -6,55 +9,36 @@ import {
     DuplicateAssignmentError,
 } from "./employee-project.errors.js";
 export class EmployeeProjectService {
+    constructor(
+        private readonly employeeRepository: EmployeeRepository,
+        private readonly projectRepository: ProjectRepository,
+        private readonly employeeProjectRepository: EmployeeProjectRepository
+    ) { }
     async createAssignment(
         employeeId: string,
         projectId: string
     ) {
-        return prisma.$transaction(async (tx) => {
-            const employee = await tx.employee.findUnique({
-                where: {
-                    id: employeeId
-                }
-            })
+        // 1. Find employee
+        const employee = await this.employeeRepository.findById(employeeId)
+        if (!employee) throw new EmployeeNotFoundError(employeeId)
 
-            if (!employee) {
-                throw new EmployeeNotFoundError(employeeId)
-            }
 
-            const project = await tx.project.findUnique({
-                where: {
-                    id: projectId
-                }
-            })
+        // 2. Find Project
+        const project = await this.projectRepository.findById(projectId)
+        if (!project) throw new ProjectNotFoundError(projectId)
 
-            if (!project) {
-                throw new ProjectNotFoundError(projectId)
-            }
+        // 3. Ensure employee and project belong to same company
+        if(employee.companyId !== project.companyId) throw new CrossCompanyAssignmentError()
 
-            if (employee.companyId !== project.companyId) {
-                throw new CrossCompanyAssignmentError()
-            }
+        // 4. Check for duplicate assignment
+        const existingAssignment = await this.employeeProjectRepository.findByEmployeeAndProject(employeeId, projectId)
+        if(existingAssignment) throw new DuplicateAssignmentError()
 
-            const existingAssignment = await tx.employeeProject.findUnique({
-                where: {
-                    employeeId_projectId: {
-                        employeeId,
-                        projectId
-                    }
-                }
-            })
-            if (existingAssignment) {
-                throw new DuplicateAssignmentError()
-            }
-
-            return tx.employeeProject.create({
-                data: {
-                    employeeId,
-                    projectId,
-                    companyId: employee.companyId,
-                },
-            });
-
-        })
+        // 5. Create assignment
+        return this.employeeProjectRepository.create(
+            employeeId,
+            projectId,
+            employee.companyId
+        )
     }
 }

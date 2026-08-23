@@ -1,3 +1,7 @@
+import { EmployeeRepository } from "../modules/workforce/employee.repository.js";
+import { ProjectRepository } from "../modules/project/project.repository.js";
+import { EmployeeProjectRepository } from "../modules/workforce/employee-project.repository.js";
+
 import { prisma } from "../database/prisma.js";
 import { EmployeeStatus, ProjectStatus } from "../generated/prisma/enums.js";
 import { EmployeeProjectService } from "../modules/workforce/employee-project.service.js";
@@ -8,7 +12,15 @@ import {
 import { EmployeeNotFoundError } from "../modules/workforce/employee.errors.js";
 import { ProjectNotFoundError } from "../modules/project/project.errors.js";
 
-const employeeProjectService = new EmployeeProjectService();
+const employeeRepository = new EmployeeRepository();
+const projectRepository = new ProjectRepository();
+const employeeProjectRepository = new EmployeeProjectRepository();
+
+const employeeProjectService = new EmployeeProjectService(
+    employeeRepository,
+    projectRepository,
+    employeeProjectRepository
+);
 
 async function main() {
     console.log("Testing service layer...\n");
