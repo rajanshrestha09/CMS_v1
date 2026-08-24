@@ -1,6 +1,6 @@
-import { DomainError } from "../shared/errors/domain.error.js";
+import { NotFoundError } from "../shared/errors/http.errors.js";
 
-export class EmployeeNotFoundError extends DomainError {
+export class EmployeeNotFoundError extends NotFoundError {
     constructor(employeeId: string) {
         super(
             `Employee not found: ${employeeId}`,

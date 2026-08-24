@@ -1,6 +1,6 @@
-import { DomainError } from "../shared/errors/domain.error.js";
+import { ForbiddenError, ConflictError } from "../shared/errors/http.errors.js";
 
-export class CrossCompanyAssignmentError extends DomainError {
+export class CrossCompanyAssignmentError extends ForbiddenError {
     constructor() {
         super(
             "Employee and project must belong to the same company",
@@ -11,7 +11,7 @@ export class CrossCompanyAssignmentError extends DomainError {
     }
 }
 
-export class DuplicateAssignmentError extends DomainError {
+export class DuplicateAssignmentError extends ConflictError {
     constructor() {
         super(
             "Employee is already assigned to this project",

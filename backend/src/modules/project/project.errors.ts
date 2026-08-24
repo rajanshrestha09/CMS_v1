@@ -1,6 +1,6 @@
-import { DomainError } from "../shared/errors/domain.error.js";
+import { NotFoundError } from "../shared/errors/http.errors.js";
 
-export class ProjectNotFoundError extends DomainError {
+export class ProjectNotFoundError extends NotFoundError {
     constructor(projectId: string) {
         super(
             `Project not found: ${projectId}`,
